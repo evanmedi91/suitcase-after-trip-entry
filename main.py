@@ -21,3 +21,5 @@ if __name__ == "__main__":
 # Thinking (revised): the suitcase was packed for three days, so its one
 # line after the trip should sound brief, worn, and quietly proud of
 # carrying the whole journey home; the printed line stays unchanged.
+
+# Revise: suitcase one-liner stays packed for three days, output unchanged.
