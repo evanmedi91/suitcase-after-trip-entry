@@ -1,16 +1,18 @@
-"""Packed for Three Days -- writes the entry text to /output/entry.txt."""
+"""Packed for Three Days — one line from your suitcase after trip."""
+
 import os
+from pathlib import Path
 
-TEXT = 'You packed for three days, shopped for thirty, and left me unopened by the door like the souvenirs were my idea.'
-LIMIT = 160
+ENTRY = "You packed me for three days, wore the same hoodie twice, and still brought home a rock."
 
 
-def main():
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    assert 1 <= len(TEXT) <= LIMIT and TEXT.strip()
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(TEXT + "\n")
+def main() -> None:
+    print(ENTRY)
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if output_dir:
+        out = Path(output_dir)
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
